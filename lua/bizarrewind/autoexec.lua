@@ -13,21 +13,24 @@ end)
 
 local function get_command()
 	local filetype = vim.bo.filetype
-	local filepath = vim.api.nvim_buf_get_name(0)
+	local filepath = vim.fn.expand("%:p")
+
+	if filetype == "c" then
+		-- Compile to a.exe and run
+		command = string.format('gcc "%s" -o a.exe && clear && ./a.exe', filepath)
+	elseif filetype == "java" then
+		-- Compile first
+		local classname = vim.fn.expand("%:t:r") -- filename without extension
+		command = string.format('javac "%s" && clear && java %s', filepath, classname)
+	else
+		print("Unsupported file type")
+		return
+	end
 	if filepath == "" then
 		print("No file path found. Save the file first.")
 		return
 	end
-	local command = nil
-	if filetype == "c" then
-		--	command = string.format("gcc %s -o %s && ./%s", filepath, "output", "output")
-		command = string.format("gcc %s   && ./a.out", filepath)
-	elseif filetype == "java" then
-		command = string.format("java %s", filepath)
-	else
-		print("Invalid File type")
-		return nil
-	end
+
 	return command
 end
 
@@ -41,18 +44,25 @@ local function autoexec()
 	if job_id then
 		--send command to the terminal
 		vim.fn.chansend(job_id, command .. "\r\n")
-		vim.cmd("startinsert")
 		print("Running:", command)
 	else
 		print("Couldnt send job no job id")
 	end
 end
 --
-vim.keymap.set("n", "<leader>ex", function()
+vim.keymap.set("n", "fj", function()
 	autoexec()
 end)
 
-vim.keymap.set("t", "GG", "<cmd>q<CR>", { noremap = true })
+vim.keymap.set("t", "GG", function()
+	if job_id == 0 then
+		print("No Ternimal job")
+		return
+	end
+	vim.cmd("q")
+	job_id = 0
+end)
+
 --
 vim.keymap.set("n", "<leader>gg", function()
 	if vim.bo.buftype == "terminal" then

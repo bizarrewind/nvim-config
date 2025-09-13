@@ -19,7 +19,7 @@ local function create_floating_window(opts)
 	-- Calculate the centered position
 	local row = math.floor((height - win_height) / 2)
 	local col = math.floor((width - win_width) / 2)
-
+	-- Set the width to 40% (or opts.width) and height to 80% (or opts.height)
 	-- Define the window configuration
 	local win_config = {
 		relative = "editor",
@@ -82,10 +82,17 @@ local function autoexec2()
 	local filetype = vim.bo.filetype
 	local command = nil
 
+	local filepath = vim.fn.expand("%:p")
+	local filetype = vim.bo.filetype
+	local command = ""
+
 	if filetype == "c" then
-		command = string.format("gcc %s && ./a.out", filepath)
+		-- Compile to a.exe and run
+		command = string.format('gcc "%s" -o a.exe && clear && ./a.exe', filepath)
 	elseif filetype == "java" then
-		command = string.format("java %s", filepath)
+		-- Compile first
+		local classname = vim.fn.expand("%:t:r") -- filename without extension
+		command = string.format('javac "%s" && clear && java %s', filepath, classname)
 	else
 		print("Unsupported file type")
 		return
@@ -100,6 +107,6 @@ local function autoexec2()
 	end
 end
 
-vim.keymap.set({ "n", "t" }, "<space>eu", function()
+vim.keymap.set({ "n", "t" }, "<leader>fj", function()
 	autoexec2()
 end)

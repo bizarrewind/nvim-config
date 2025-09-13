@@ -1,6 +1,8 @@
---
+-- ========================================================
+-- Neovim main configuration (init.lua) for BizarreWind
+-- ========================================================
+
 -- Ensure lazy.nvim is installed
--- Load other configurations like keymaps, options, etc.
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not vim.loop.fs_stat(lazypath) then
 	local lazy_repo = "https://github.com/folke/lazy.nvim.git"
@@ -12,43 +14,38 @@ end
 
 -- Add lazy.nvim to runtime path
 vim.opt.rtp:prepend(lazypath)
--- Now you can load plugins with Lazy.nvim
+
+-- =====================
+-- Plugins (Lazy.nvim)
+-- =====================
 require("lazy").setup({
-	-- Add more plugin configs as needed
-	require("bizarrewind/plugins/alpha"),
-	require("bizarrewind/plugins/gitsigns"),
-	require("bizarrewind/plugins/rose-pine"),
-
-	require("bizarrewind/plugins/which-key"),
-
-	require("bizarrewind/plugins/telescope"),
-
-	require("bizarrewind/plugins/lspconfig"),
-
-	require("bizarrewind/plugins/conform"),
-
-	--require("bizarrewind/plugins/autocmp"),
-
-	require("bizarrewind/plugins/blink-cmp"),
-
-	-- require("bizarrewind/plugins/tokyonight"),
-
-	require("bizarrewind/plugins/todo-comments"),
-
-	require("bizarrewind/plugins/mini"),
-
-	require("bizarrewind/plugins/treesitter"),
-
+	-- UI / Themes
+	require("bizarrewind.plugins.lualine"),
+	require("bizarrewind.plugins.rose-pine"),
+	-- Git integration
+	require("bizarrewind.plugins.gitsigns"),
+	-- Key helpers
+	require("bizarrewind.plugins.which-key"),
+	-- Fuzzy finder
+	require("bizarrewind.plugins.telescope"),
+	-- LSP & formatting
+	require("bizarrewind.plugins.lspconfig"),
+	require("bizarrewind.plugins.conform"),
+	-- Completion
+	require("bizarrewind.plugins.blink-cmp"),
+	-- TODO comments
+	require("bizarrewind.plugins.todo-comments"),
+	-- Treesitter & syntax
+	require("bizarrewind.plugins.treesitter"),
+	require("bizarrewind.plugins.mini"),
+	-- Debugging
 	require("bizarrewind.plugins.debug"),
-
+	-- Visual aids
 	require("bizarrewind.plugins.indent_line"),
-
-	--require("bizarrewind.plugins.lint"),
-
 	require("bizarrewind.plugins.autopairs"),
-
+	-- Productivity
 	require("bizarrewind.plugins.harpoon"),
-	--More plugins
+	-- Add more plugins here
 }, {
 	ui = {
 		icons = vim.g.have_nerd_font and {} or {
@@ -61,15 +58,18 @@ require("lazy").setup({
 			plugin = "🔌",
 			runtime = "💻",
 			require = "🌙",
-			source = "📄",
 			start = "🚀",
 			task = "📌",
-			lazy = "💤 ",
+			lazy = "💤",
 		},
 	},
 })
-require("bizarrewind.options") -- General options (e.g., tab settings)
-require("bizarrewind.keymaps") -- Key mappings (if applicable)
-require("bizarrewind.transparent_bg")
-require("bizarrewind.autoexec")
-require("bizarrewind.floaterminal")
+-- =====================
+-- Core Configs
+-- =====================
+require("bizarrewind.options") -- General options (tabs, line numbers, etc.)
+require("bizarrewind.keymaps") -- Key mappings
+require("bizarrewind.transparent_bg") -- Transparent background setup
+require("bizarrewind.autoexec") -- Auto commands / autocmds
+require("bizarrewind.floaterminal") -- Floating terminal integration
+require("bizarrewind.neovide")

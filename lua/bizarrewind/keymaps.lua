@@ -7,6 +7,7 @@ local harpoon = require("harpoon")
 --
 --Create buffer with leader b
 vim.keymap.set("n", "<leader>b", "<cmd>enew<CR>", { desc = "buffer new" })
+vim.keymap.set("n", "<Tab>", "<cmd>bprev<CR>", { desc = "buffer prev" })
 --Scroll with TAB
 --vim.api.nvim_set_keymap("n", "<leader><left>", ":tabprevious<CR>", { noremap = true, silent = true })
 
@@ -25,7 +26,6 @@ vim.keymap.set("v", "ys", '"+y', { noremap = true, silent = false })
 vim.keymap.set("n", "yp", '"+p', { noremap = true, silent = false })
 --
 vim.keymap.set("n", "fj", function()
-	print("You are Stupid")
 	print("You are very very Stupid")
 end)
 

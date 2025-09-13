@@ -27,7 +27,7 @@ return {
 			vim.api.nvim_create_autocmd("BufUnload", {
 				buffer = 0,
 				callback = function()
-					vim.cmd([[set laststatus=2 | set showtabline=2]])
+					vim.cmd([[set laststatus=3 | set showtabline=2]])
 				end,
 			})
 
